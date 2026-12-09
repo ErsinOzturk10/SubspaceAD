@@ -1,0 +1,30 @@
+[project]
+name = "subspacead"
+version = "0.1.0"
+description = "subspacead"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.5",
+]
+
+
+[dependency-groups]
+dev = [
+  "ruff>=0.9",
+  "mypy>=1.10",
+  "pytest>=8.0",
+  "pre-commit>=3.7",
+]
+
+[build-system]
+requires = ["uv_build>=0.7.3"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length=160
+
+[tool.ruff.lint]
+extend-select = ["ALL",]
+ignore = ["COM812", "D203", "D213", "D404", "S101"]
+fixable = ["ALL",]
