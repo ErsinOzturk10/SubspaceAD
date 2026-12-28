@@ -1,0 +1,5 @@
+shots,seed,path,defect_type,is_anomaly,score,inference_seconds
+1,42,bottle/test/good/000.png,good,0,12.392722129821777,0.16511129200807773
+1,42,bottle/test/broken_large/000.png,broken_large,1,37.68857192993164,0.14673858301830478
+1,42,bottle/test/broken_small/000.png,broken_small,1,28.10530662536621,0.14798870802042075
+1,42,bottle/test/contamination/000.png,contamination,1,38.186668395996094,0.14812774999882095

@@ -1,0 +1,43 @@
+diff --git a/main.py b/main.py
+index f92c5d2..07588f6 100644
+--- a/main.py
++++ b/main.py
+@@ -185,7 +185,7 @@ def compute_aupro(
+         fprs_s = np.concatenate([fprs_s, [fpr_limit]])
+         pros_s = np.concatenate([pros_s, [pros_s[-1]]])
+ 
+-    aupro = np.trapz(pros_s, fprs_s) / fpr_limit
++    aupro = np.trapezoid(pros_s, fprs_s) / fpr_limit
+     return float(aupro)
+ 
+ 
+diff --git a/src/subspacead/core/__pycache__/__init__.cpython-312.pyc b/src/subspacead/core/__pycache__/__init__.cpython-312.pyc
+index dc888cb..c4853b8 100644
+Binary files a/src/subspacead/core/__pycache__/__init__.cpython-312.pyc and b/src/subspacead/core/__pycache__/__init__.cpython-312.pyc differ
+diff --git a/src/subspacead/core/__pycache__/extractor.cpython-312.pyc b/src/subspacead/core/__pycache__/extractor.cpython-312.pyc
+index dd8879d..3ae1b85 100644
+Binary files a/src/subspacead/core/__pycache__/extractor.cpython-312.pyc and b/src/subspacead/core/__pycache__/extractor.cpython-312.pyc differ
+diff --git a/src/subspacead/core/__pycache__/pca.cpython-312.pyc b/src/subspacead/core/__pycache__/pca.cpython-312.pyc
+index 2660646..316e15d 100644
+Binary files a/src/subspacead/core/__pycache__/pca.cpython-312.pyc and b/src/subspacead/core/__pycache__/pca.cpython-312.pyc differ
+diff --git a/src/subspacead/data/__pycache__/__init__.cpython-312.pyc b/src/subspacead/data/__pycache__/__init__.cpython-312.pyc
+index 7f06e38..10bcddf 100644
+Binary files a/src/subspacead/data/__pycache__/__init__.cpython-312.pyc and b/src/subspacead/data/__pycache__/__init__.cpython-312.pyc differ
+diff --git a/src/subspacead/data/__pycache__/datasets.cpython-312.pyc b/src/subspacead/data/__pycache__/datasets.cpython-312.pyc
+index bc139a3..0653c37 100644
+Binary files a/src/subspacead/data/__pycache__/datasets.cpython-312.pyc and b/src/subspacead/data/__pycache__/datasets.cpython-312.pyc differ
+diff --git a/src/subspacead/data/__pycache__/transforms.cpython-312.pyc b/src/subspacead/data/__pycache__/transforms.cpython-312.pyc
+index 179f659..4ca5837 100644
+Binary files a/src/subspacead/data/__pycache__/transforms.cpython-312.pyc and b/src/subspacead/data/__pycache__/transforms.cpython-312.pyc differ
+diff --git a/src/subspacead/post_process/__pycache__/__init__.cpython-312.pyc b/src/subspacead/post_process/__pycache__/__init__.cpython-312.pyc
+index 7eea820..c108e06 100644
+Binary files a/src/subspacead/post_process/__pycache__/__init__.cpython-312.pyc and b/src/subspacead/post_process/__pycache__/__init__.cpython-312.pyc differ
+diff --git a/src/subspacead/post_process/__pycache__/scoring.cpython-312.pyc b/src/subspacead/post_process/__pycache__/scoring.cpython-312.pyc
+index b5a0780..45422c2 100644
+Binary files a/src/subspacead/post_process/__pycache__/scoring.cpython-312.pyc and b/src/subspacead/post_process/__pycache__/scoring.cpython-312.pyc differ
+diff --git a/src/subspacead/utils/__pycache__/__init__.cpython-312.pyc b/src/subspacead/utils/__pycache__/__init__.cpython-312.pyc
+index 3e49b16..d394059 100644
+Binary files a/src/subspacead/utils/__pycache__/__init__.cpython-312.pyc and b/src/subspacead/utils/__pycache__/__init__.cpython-312.pyc differ
+diff --git a/src/subspacead/utils/__pycache__/common.cpython-312.pyc b/src/subspacead/utils/__pycache__/common.cpython-312.pyc
+index 51a9a6a..efb03bb 100644
+Binary files a/src/subspacead/utils/__pycache__/common.cpython-312.pyc and b/src/subspacead/utils/__pycache__/common.cpython-312.pyc differ

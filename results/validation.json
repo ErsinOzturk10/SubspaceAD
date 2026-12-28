@@ -1,0 +1,60 @@
+{
+  "pytest": "...                                                                      [100%]\n3 passed in 42.29s",
+  "ruff_check": "passed",
+  "ruff_format_check": "passed",
+  "lockfile_check": "passed",
+  "build_command": "uv build --sdist --wheel",
+  "build_log": "Building source distribution...\nBuilding wheel...\nSuccessfully built dist/subspacead-0.1.0.tar.gz\nSuccessfully built dist/subspacead-0.1.0-py3-none-any.whl",
+  "streamlit_app_test": {
+    "status": "passed",
+    "normal_raw_score": 12.39271,
+    "anomalous_raw_score": 37.68883,
+    "normal_inference_display": "41.5 ms",
+    "anomalous_inference_display": "42.3 ms",
+    "checked": [
+      "real normal-reference fit",
+      "normal inference",
+      "anomalous inference",
+      "PCA change invalidates fit"
+    ]
+  },
+  "cpu_mps_map_differences": [
+    {
+      "image": "broken_large/000.npy",
+      "max_abs_error": 0.0020503997802734375,
+      "mean_abs_error": 8.096865349216387e-05
+    },
+    {
+      "image": "broken_small/000.npy",
+      "max_abs_error": 0.001125335693359375,
+      "mean_abs_error": 4.238345718476921e-05
+    },
+    {
+      "image": "contamination/000.npy",
+      "max_abs_error": 0.0008678436279296875,
+      "mean_abs_error": 7.456458115484565e-05
+    },
+    {
+      "image": "good/000.npy",
+      "max_abs_error": 0.00047969818115234375,
+      "mean_abs_error": 3.44747313647531e-05
+    }
+  ],
+  "experiments": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "shots": [
+      1,
+      2,
+      4
+    ],
+    "test_images_per_run": 83,
+    "device": "mps"
+  },
+  "dataset_integrity": "355 PNGs and 2 category text files validated against pinned mirror; all 63 anomalous masks present",
+  "streamlit_url": "http://127.0.0.1:8501",
+  "plain_uv_build_limitation": "uv 0.9.17 source-archive extraction error; direct sdist+wheel build passes"
+}

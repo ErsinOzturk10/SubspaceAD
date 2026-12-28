@@ -1,0 +1,93 @@
+{
+  "status": "complete",
+  "created_at": "2026-12-10T15:53:15.086781+01:00",
+  "experiment": "Preliminary Apple Silicon experiment; not a paper benchmark reproduction",
+  "config": {
+    "resolution": 336,
+    "aug_count": 10,
+    "pca_ev": 0.99,
+    "seed": 42,
+    "device": "auto",
+    "layers": [
+      -4,
+      -5
+    ]
+  },
+  "upstream_url": "https://github.com/CLendering/SubspaceAD",
+  "upstream_commit": "ef56d5c8ab2f1feb7dda1c93b25cc3f73f0960d7",
+  "model": "facebook/dinov2-with-registers-base",
+  "model_revision": "a1d738ccfa7ae170945f210395d99dde8adb1805",
+  "platform": "macOS-14.6-arm64-arm-64bit",
+  "python": "3.12.9",
+  "hardware": "Apple M3 Max",
+  "system_memory_gib": 36.0,
+  "packages": {
+    "torch": "2.5.1",
+    "torchvision": "0.20.1",
+    "transformers": "4.57.6",
+    "numpy": "2.5.5",
+    "opencv-python": "4.14.0.94",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1",
+    "pillow": "13.0.0",
+    "matplotlib": "3.11.2",
+    "streamlit": "1.68.0"
+  },
+  "smoke": true,
+  "shots": [
+    1
+  ],
+  "test_count": 4,
+  "normal_test_count": 1,
+  "anomalous_test_count": 3,
+  "reference_paths": [
+    "bottle/train/good/037.png"
+  ],
+  "test_paths": [
+    "bottle/test/good/000.png",
+    "bottle/test/broken_large/000.png",
+    "bottle/test/broken_small/000.png",
+    "bottle/test/contamination/000.png"
+  ],
+  "test_list_sha256": "727681bdfa60254a2123d71bcb1809d56bf0ce4664a26ebe60e89ae2f942069e",
+  "precision": "float32 extraction, CPU PCA and reconstruction; upstream PCA export cast back to float32",
+  "post_processing": "official bilinear resize to evaluation resolution, 3x3 Gaussian blur sigma=4; no masking/filtering",
+  "image_score": "official mean of highest 1% of raw map values; uncalibrated squared residual",
+  "pixel_evaluation": "Pooled raw maps and nearest-neighbor masks at 336x336",
+  "aupro": "official compute_aupro; 300 thresholds; 8-connectivity; FPR integral normalized over [0,0.3]",
+  "timing": "Model loading and one-image warmup separate. Per-image timer includes processor, forward, CPU transfer, reconstruction, smoothing and image aggregation; excludes disk I/O, metrics and plots. MPS synchronized at both boundaries.",
+  "memory": "Process peak RSS from getrusage; includes CPU allocations. MPS current/driver allocations sampled after each image; these are sampled maxima, not GPU peak usage. Unified-memory values must not be added together.",
+  "reference_selection": "Python Random(seed).shuffle(sorted(train/good)); nested prefixes for 1/2/4 shots; ten independent upstream rotations per reference, torch seed=seed+reference_index",
+  "modifications": [
+    "Runtime override of extractor.DEVICE for MPS/CPU",
+    "PCAModel CPU device and float32 dtype override",
+    "Cached fixed reference features for two PCA passes",
+    "Base-layer indices -4,-5 per official backbone_ablation.sh",
+    "np.trapz -> np.trapezoid in official AUPRO for NumPy compatibility",
+    "Shared display scale, raw pooled metric maps, separate synchronized timers"
+  ],
+  "dataset": {
+    "source": "https://huggingface.co/datasets/foersben/mvtec-ad",
+    "revision": "c75b39616f84db43677bcc8228caaafaf5096d7f",
+    "license": "CC-BY-NC-SA-4.0",
+    "counts": {
+      "bottle/ground_truth/broken_large": 20,
+      "bottle/ground_truth/broken_small": 22,
+      "bottle/ground_truth/contamination": 21,
+      "bottle/license.txt": 1,
+      "bottle/readme.txt": 1,
+      "bottle/test/broken_large": 20,
+      "bottle/test/broken_small": 22,
+      "bottle/test/contamination": 21,
+      "bottle/test/good": 20,
+      "bottle/train/good": 209
+    },
+    "integrity": "SHA256 against mirror LFS hashes plus PNG decode; not independently byte-verified against MVTec archive"
+  },
+  "dataset_manifest_sha256": "9fc98698b5b5480e5d662c34002a16a314ac98d0fba11ca4a69eae1ae6120c0e",
+  "model_load_seconds": 0.42330466699786484,
+  "warmup_seconds": 1.1996582499996293,
+  "actual_device": "mps",
+  "heatmap_display_vmin": 0.0,
+  "heatmap_display_vmax": 44.94922637939453
+}

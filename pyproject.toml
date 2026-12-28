@@ -5,13 +5,27 @@ description = "subspacead"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "huggingface-hub>=0.36.2",
+    "kornia>=0.9.2",
+    "matplotlib>=3.11.2",
     "numpy>=2.5.5",
+    "opencv-python>=4.10,<5",
+    "pandas>=3.1.2",
+    "pillow>=13.0.0",
+    "psutil>=7.2.2",
+    "scikit-learn>=1.10.0",
+    "scipy>=1.18.1",
+    "streamlit>=1.68.0",
+    "torch==2.5.1",
+    "torchvision==0.20.1",
+    "tqdm>=4.70.1",
+    "transformers>=4.51,<5",
 ]
 
 
 [dependency-groups]
 dev = [
-  "ruff>=0.9",
+  "ruff==0.14.9",
   "mypy>=1.10",
   "pytest>=8.0",
   "pre-commit>=3.7",
@@ -28,3 +42,20 @@ line-length=160
 extend-select = ["ALL",]
 ignore = ["COM812", "D203", "D213", "D404", "S101"]
 fixable = ["ALL",]
+
+[tool.mypy]
+files = ["src", "scripts", "tests", "app.py", "main.py", "run_demo.py"]
+# The pinned upstream checkout duplicates our package and is maintained separately.
+exclude = ["^vendor/", "^dist/"]
+
+[[tool.mypy.overrides]]
+# These external libraries and dynamically loaded upstream modules ship no types.
+module = [
+    "pandas", "pandas.*",
+    "psutil", "psutil.*",
+    "sklearn", "sklearn.*",
+    "subspacead.core", "subspacead.core.*",
+    "subspacead.data", "subspacead.data.*",
+    "subspacead.post_process", "subspacead.post_process.*",
+]
+ignore_missing_imports = true
